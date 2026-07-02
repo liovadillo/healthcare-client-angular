@@ -1,0 +1,6 @@
+<ng-container *ngIf="patient$ | async as patient; else createMode">
+  <app-patient-form [initialData]="patient"></app-patient-form >
+</ng-container>
+<ng-template #createMode>
+  <app-patient-form ></app-patient-form >
+</ng-template>

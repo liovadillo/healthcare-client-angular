@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { CreatePatientDTO, PatientDTO } from '../../models/patient/patient.model';
+import { CreatePatientDTO, PatientDTO, UpdatePatientDTO } from '../../models/patient/patient.model';
 
 @Injectable({
     providedIn: 'root'
@@ -25,8 +25,8 @@ export class PatientService {
         return this.http.post<PatientDTO>(this.apiUrl, dto);
     }
 
-    update(id: number, dto: PatientDTO): Observable<PatientDTO>{
-        return this.http.post<PatientDTO>(`${this.apiUrl}/${id}`, dto);
+    update(id: number, dto: UpdatePatientDTO): Observable<PatientDTO>{
+        return this.http.put<PatientDTO>(`${this.apiUrl}/${id}`, dto);
     }
 
     delete(id: number): Observable<void>{
