@@ -24,13 +24,18 @@ export class PatientDetail implements OnInit {
   ){} 
 
   ngOnInit(): void {
-    this.showSuccess = this.route.snapshot.queryParamMap.get('created') === 'true';
+    this.showSuccess = this.route.snapshot.queryParamMap.get('saved') === 'true';
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.patient$ = this.patientService.getById(id);
   }
 
   goBack(): void{
     this.router.navigate(['/patients']);
+  }
+
+    goUpdate(): void{
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.router.navigate(['/patients', id, 'edit']);
   }
 
   onDelete(): void {

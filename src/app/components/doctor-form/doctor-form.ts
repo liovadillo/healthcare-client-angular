@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
-import { CreateDoctorDTO, DoctorDTO } from '../../models/doctor/doctor.model';
+import { CreateDoctorDTO, DoctorDTO, UpdateDoctorDTO } from '../../models/doctor/doctor.model';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule, Location } from '@angular/common';
 import { DoctorService } from '../../services/doctor/doctor';
@@ -41,10 +41,10 @@ export class DoctorForm implements OnInit {
 
   onSubmit(): void{
     if(this.doctorForm.valid){      
-      const dto: CreateDoctorDTO = this.doctorForm.value;
-      const id = Number(this.route.snapshot.paramMap.get('id'));
+       const id = Number(this.route.snapshot.paramMap.get('id'));
 
       if(this.isEditMode){
+        const dto: UpdateDoctorDTO = this.doctorForm.value;
         this.doctorService.update(id, dto).subscribe({
         next: (doctor: DoctorDTO) => {
         this.router.navigate(['/doctors', doctor.id], { 
@@ -56,6 +56,7 @@ export class DoctorForm implements OnInit {
 
       }
       else {
+        const dto: CreateDoctorDTO = this.doctorForm.value;
         this.doctorService.create(dto).subscribe({
         next: (doctor: DoctorDTO) => {
         this.router.navigate(['/doctors', doctor.id], { 

@@ -24,7 +24,7 @@ export class DoctorFormContainer implements OnInit{
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (id) {
-    this.doctor$ = this.doctorService.getById(id);
+      this.doctor$ = this.doctorService.getById(id);
     }
   }
 
