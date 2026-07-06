@@ -47,6 +47,7 @@ export class PatientForm implements OnInit {
 
       if(this.isEditMode){
         const dto: UpdatePatientDTO = this.patientForm.value;
+
         this.patientService.update(id, dto).subscribe({
         next: (patient: PatientDTO) => {
           this.router.navigate(['/patients', patient.id], {
@@ -58,6 +59,7 @@ export class PatientForm implements OnInit {
       }
       else{
         const dto: CreatePatientDTO = this.patientForm.value;
+        
         this.patientService.create(dto).subscribe({
         next: (patient: PatientDTO) => {
           this.router.navigate(['/patients', patient.id], {

@@ -32,4 +32,8 @@ export class AppointmentsContainer implements OnInit {
     this.router.navigate(['/appointments', id]);
   }
 
+  onCreate(): void{
+    this.router.navigate(['/appointments/create']);
+  }
+
 }

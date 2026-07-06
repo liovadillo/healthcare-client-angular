@@ -16,6 +16,7 @@ export class AppointmentDetail implements OnInit {
   appointment$: Observable<AppointmentDetailDTO> | null = null;
   errorMessage: string = '';
   AppointmentStatus = AppointmentStatus;
+  showSuccess: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -24,10 +25,15 @@ export class AppointmentDetail implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.showSuccess = this.route.snapshot.queryParamMap.get('saved') === 'true';
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.appointment$ = this.appointmentService.getById(id);
   }
 
+  goUpdate(): void{
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.router.navigate(['/appointments', id, 'edit']);
+  }
   goBack(): void {
     this.router.navigate(['/appointments']);
   }

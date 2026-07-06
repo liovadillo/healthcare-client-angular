@@ -1,3 +1,8 @@
+<div class="notification is-success" *ngIf="showSuccess">
+  <button class="delete" (click)="showSuccess = false"></button>
+  Appointment saved successfully.
+</div>
+
 <div *ngIf="appointment$ | async as appointment; else loading">
   <h2 class="title is-4 has-text-dark">Appointment Detail</h2>
   <hr>
@@ -11,7 +16,11 @@
 </div>
 
 <br>
-<button class="button is-primary" (click)="goBack()">← Back</button>
+<div class="buttons">
+  <button class="button is-link" (click)="goUpdate()">Edit</button>
+  <button class="button is-primary" (click)="goBack()">← Back</button>
+</div>
+
 
 <ng-template #loading>
   Loading...
