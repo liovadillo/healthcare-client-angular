@@ -1,0 +1,13 @@
+<ng-container *ngIf="appointment; else createMode">
+  <app-appointment-form 
+  [initialData]="appointment" 
+  [doctors]="doctors" 
+  [patients]="patients">
+  </app-appointment-form>
+</ng-container>
+<ng-template #createMode>
+  <app-appointment-form 
+  [doctors]="doctors" 
+  [patients]="patients">
+  </app-appointment-form>
+</ng-template>

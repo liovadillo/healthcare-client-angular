@@ -1,0 +1,63 @@
+<div class="notification is-danger" *ngIf="errorMessage">
+  <button class="delete" (click)="errorMessage = ''"></button>
+  {{ errorMessage }}
+</div>
+
+<form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+
+  <div class="field">
+    <label class="label">Doctor</label>
+    <div class="control">
+      <div class="select is-fullwidth">
+        <select formControlName="doctorId">
+          <option value="">Select a doctor</option>
+          <option *ngFor="let doctor of doctors" [value]="doctor.id">
+            {{ doctor.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Patient</label>
+    <div class="control">
+      <div class="select is-fullwidth">
+        <select formControlName="patientId">
+          <option value="">Select a patient</option>
+          <option *ngFor="let patient of patients" [value]="patient.id">
+            {{ patient.name }}
+          </option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">Start Time</label>
+    <div class="control">
+      <input class="input" type="datetime-local" formControlName="startTime">
+    </div>
+  </div>
+
+  <div class="field">
+    <label class="label">End Time</label>
+    <div class="control">
+      <input class="input" type="datetime-local" formControlName="endTime">
+    </div>
+  </div>
+
+  <div *ngIf="initialData">
+    <span class="has-text-weight-bold">Status:</span>
+    {{ AppointmentStatus[initialData.status] }}
+  </div>
+
+  <br>
+  <div class="buttons">
+    <button class="button is-primary" type="submit" [disabled]="appointmentForm.invalid">
+      {{ isEditMode ? 'Update' : 'Save' }}
+    </button>
+    <button class="button is-light" type="button" (click)="goBack()">← Back</button>
+  </div>
+
+</form>

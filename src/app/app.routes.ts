@@ -7,11 +7,15 @@ import { PatientContainer } from './components/patient-container/patient-contain
 import { PatientDetail } from './components/patient-detail/patient-detail';
 import { DoctorFormContainer } from './components/doctor-form-container/doctor-form-container';
 import { PatientFormContainer } from './components/patient-form-container/patient-form-container';
+import { AppointmentFormContainer } from './components/appointment-form-container/appointment-form-container';
+import { appointmentResolver } from './resolvers/appointment/appointment-resolver';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'appointments', pathMatch: 'full' },
   { path: 'appointments', component: AppointmentsContainer },
+  { path: 'appointments/create', component: AppointmentFormContainer, resolve: { data: appointmentResolver } },
   { path: 'appointments/:id', component: AppointmentDetail },
+  { path: 'appointments/:id/edit', component: AppointmentFormContainer, resolve: { data: appointmentResolver } },
   { path: 'doctors', component: DoctorsContainer },
   { path: 'doctors/create', component: DoctorFormContainer },
   { path: 'doctors/:id', component: DoctorDetail },

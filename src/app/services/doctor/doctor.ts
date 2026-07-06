@@ -19,6 +19,10 @@ export class DoctorService {
         return this.http.get<DoctorDTO[]>(this.apiUrl);
     }
 
+    getAllActive(): Observable<DoctorDTO[]>{
+        return this.http.get<DoctorDTO[]>(`${this.apiUrl}/active`);
+    }
+
     getById(id: number): Observable<DoctorDTO> {
         return this.http.get<DoctorDTO>(`${this.apiUrl}/${id}`);
     }
