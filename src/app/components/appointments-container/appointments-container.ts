@@ -4,7 +4,7 @@ import { AppointmentService } from '../../services/appointment/appointment';
 import { AppointmentList } from '../appointment-list/appointment-list';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-appointments-container',
@@ -18,13 +18,16 @@ export class AppointmentsContainer implements OnInit {
   appointments$: Observable<AppointmentDTO[]> | null = null;
   isLoading: boolean = false;
   errorMessage: string = '';
+  showDeleted: boolean = false;
 
   constructor(
     private appointmentService: AppointmentService,
-    private router: Router   
+    private router: Router,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {    
+    this.showDeleted = this.route.snapshot.queryParamMap.get('deleted') === 'true';
     this.appointments$ = this.appointmentService.getAll();
   }
 

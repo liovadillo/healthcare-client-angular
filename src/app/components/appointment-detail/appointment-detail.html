@@ -3,6 +3,11 @@
   Appointment saved successfully.
 </div>
 
+<div class="notification is-danger" *ngIf="errorMessage">
+  <button class="delete" (click)="errorMessage = ''"></button>
+  {{ errorMessage }}
+</div>
+
 <div *ngIf="appointment$ | async as appointment; else loading">
   <h2 class="title is-4 has-text-dark">Appointment Detail</h2>
   <hr>
@@ -13,11 +18,36 @@
   <p><span class="has-text-weight-bold has-text-dark">Start:</span> {{ appointment.startTime | date:'short' }}</p>
   <p><span class="has-text-weight-bold has-text-dark">End:</span> {{ appointment.endTime | date:'short' }}</p>
   <p><span class="has-text-weight-bold has-text-dark">Status:</span> {{ AppointmentStatus[appointment.status] }}</p>
+
+    <div class="modal" [class.is-active]="showConfirmModal">
+    <div class="modal-background"></div>
+      <div class="modal-card">
+        <header class="modal-card-head">
+          <p class="modal-card-title">Confirm Delete</p>
+        </header>
+        <section class="modal-card-body">
+          Are you sure you want to delete this appointment ?
+          <br>
+          <span class="has-text-weight-bold has-text-dark">Doctor:</span> {{ appointment.doctor.name }}<br>
+          <span class="has-text-weight-bold has-text-dark">Patient:</span> {{ appointment.patient.name }}<br>
+          <span class="has-text-weight-bold has-text-dark">Start:</span> {{ appointment.startTime | date:'short' }} -
+          <span class="has-text-weight-bold has-text-dark">End:</span> {{ appointment.endTime | date:'short' }}
+        </section>
+        <footer class="modal-card-foot">
+          <div class="buttons">
+            <button class="button is-danger" (click)="confirmDelete()">Delete</button>
+            <button class="button is-light" (click)="showConfirmModal = false">Cancel</button>
+          </div>
+        </footer>
+      </div>
+  </div>
+
 </div>
 
 <br>
 <div class="buttons">
   <button class="button is-link" (click)="goUpdate()">Edit</button>
+  <button class="button is-danger" (click)="onDelete()">Delete</button>
   <button class="button is-primary" (click)="goBack()">← Back</button>
 </div>
 

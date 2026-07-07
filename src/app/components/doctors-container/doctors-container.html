@@ -6,7 +6,7 @@
   </div>
   <div class="notification is-danger" *ngIf="showDeleted">
     <button class="delete" (click)="showDeleted = false"></button>
-    Doctor deleted successfully!
+    Doctor deleted successfully.
   </div>
 
   <ng-container *ngIf="doctors$ | async as doctors; else loading">
