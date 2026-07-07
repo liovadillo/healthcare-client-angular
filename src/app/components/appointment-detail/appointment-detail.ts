@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppointmentService } from '../../services/appointment/appointment';
 import { AppointmentDetailDTO, AppointmentStatus } from '../../models/appointment/appointment.model';
@@ -17,11 +17,13 @@ export class AppointmentDetail implements OnInit {
   errorMessage: string = '';
   AppointmentStatus = AppointmentStatus;
   showSuccess: boolean = false;
+  showConfirmModal: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
     private appointmentService: AppointmentService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
@@ -36,6 +38,24 @@ export class AppointmentDetail implements OnInit {
   }
   goBack(): void {
     this.router.navigate(['/appointments']);
+  }
+
+  onDelete(): void{
+    this.showConfirmModal = true;
+  }
+
+  confirmDelete(): void{
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.appointmentService.delete(id).subscribe({
+      next: () => this.router.navigate(['/appointments'], { 
+        queryParams: { deleted: true } 
+      }),
+      error: (err) => {
+        this.errorMessage = err.error.message;
+        console.error('Error deleting doctor')
+        this.cdr.detectChanges();
+      }                
+    });
   }
   
 }

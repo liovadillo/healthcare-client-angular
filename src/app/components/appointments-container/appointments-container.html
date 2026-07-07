@@ -4,6 +4,10 @@
   <div *ngIf="errorMessage">
     {{ errorMessage }}
   </div>
+    <div class="notification is-danger" *ngIf="showDeleted">
+    <button class="delete" (click)="showDeleted = false"></button>
+    Appointment deleted successfully.
+  </div>
 
   <ng-container *ngIf="appointments$ | async as appointments; else loading">
     <app-appointment-list [appointments]="appointments"
