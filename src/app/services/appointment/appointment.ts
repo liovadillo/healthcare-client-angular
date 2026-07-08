@@ -32,4 +32,17 @@ export class AppointmentService {
   delete(id: number): Observable<boolean> {
     return this.http.delete<boolean>(`${this.apiUrl}/${id}`);
   }
+
+  confirm(id: number): Observable<AppointmentDetailDTO> {
+    return this.http.post<AppointmentDetailDTO>(`${this.apiUrl}/${id}/confirm`, {});
+  }
+
+  complete(id: number): Observable<AppointmentDetailDTO> {
+    return this.http.post<AppointmentDetailDTO>(`${this.apiUrl}/${id}/complete`, {});
+  }
+
+  cancel(id: number): Observable<AppointmentDetailDTO>{
+    return this.http.post<AppointmentDetailDTO>(`${this.apiUrl}/${id}/cancel`, {});
+  }
+
 }
