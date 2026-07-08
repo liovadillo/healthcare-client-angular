@@ -1,0 +1,26 @@
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.is-scheduled {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.is-confirmed {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+.is-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.is-cancelled {
+  background-color: #f8d7da;
+  color: #721c24;
+}

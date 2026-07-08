@@ -9,7 +9,10 @@
 </div>
 
 <div *ngIf="appointment$ | async as appointment; else loading">
-  <h2 class="title is-4 has-text-dark">Appointment Detail</h2>
+  <h2 class="title is-4 has-text-dark">Appointment Detail - Status: {{ AppointmentStatus[appointment.status] }}
+    {{ getStatusEmoji(appointment.status) }}
+  </h2>
+  
   <hr>
   <p><span class="has-text-weight-bold has-text-dark">Doctor:</span> {{ appointment.doctor.name }}</p>
   <p><span class="has-text-weight-bold has-text-dark">Specialty:</span> {{ appointment.doctor.specialty }}</p>
@@ -17,9 +20,27 @@
   <p><span class="has-text-weight-bold has-text-dark">Diagnosis:</span> {{ appointment.patient.diagnosis }}</p>
   <p><span class="has-text-weight-bold has-text-dark">Start:</span> {{ appointment.startTime | date:'short' }}</p>
   <p><span class="has-text-weight-bold has-text-dark">End:</span> {{ appointment.endTime | date:'short' }}</p>
-  <p><span class="has-text-weight-bold has-text-dark">Status:</span> {{ AppointmentStatus[appointment.status] }}</p>
+  <p>
+    <span class="has-text-weight-bold has-text-dark">Status:</span> {{ AppointmentStatus[appointment.status] }} 
+    {{ getStatusEmoji(appointment.status) }}    
+  </p>  
+  <div class="buttons">
+     <button class="button is-link" 
+      (click)="onStatusUpdate('confirm')"
+      [disabled]="appointment.status !== AppointmentStatus.Scheduled">
+      Confirm Appointment </button> ->
+     <button class="button is-success" 
+      (click)="onStatusUpdate('complete')"
+      [disabled]="appointment.status !== AppointmentStatus.Confirmed">
+      Complete Appointment </button> |
+     <button class="button is-danger" 
+      (click)="onStatusUpdate('cancel')"
+      [disabled]="appointment.status === AppointmentStatus.Cancelled"
+      >
+      Cancel Appointment </button>
+  </div>
 
-    <div class="modal" [class.is-active]="showConfirmModal">
+  <div class="modal" [class.is-active]="showConfirmModal">
     <div class="modal-background"></div>
       <div class="modal-card">
         <header class="modal-card-head">
@@ -42,12 +63,30 @@
       </div>
   </div>
 
+  <div class="modal" [class.is-active]="showStatusModal">
+    <div class="modal-background"></div>
+      <div class="modal-card">
+        <header class="modal-card-head">
+          <p class="modal-card-title">Update Status</p>
+        </header>
+        <section class="modal-card-body">
+          Are you sure you want to <strong>{{ pendingAction }}</strong> this appointment ?          
+        </section>
+        <footer class="modal-card-foot">
+          <div class="buttons">
+            <button class="button is-success" (click)="confirmAction()">Confirm</button>
+            <button class="button is-light" (click)="showStatusModal = false">Cancel</button>
+          </div>
+        </footer>
+      </div>
+  </div>
+
 </div>
 
-<br>
+<hr>
 <div class="buttons">
-  <button class="button is-link" (click)="goUpdate()">Edit</button>
-  <button class="button is-danger" (click)="onDelete()">Delete</button>
+  <button class="button is-link" (click)="goUpdate()">Edit Appointment</button>
+  <button class="button is-danger" (click)="onDelete()">Delete Appointment</button>
   <button class="button is-primary" (click)="goBack()">← Back</button>
 </div>
 
