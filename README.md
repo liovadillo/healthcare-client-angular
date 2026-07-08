@@ -1,59 +1,138 @@
-# HealthcareClient
+# Healthcare Client Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.1.
+Frontend SPA built with Angular 22 for managing healthcare appointments, doctors, and patients. Connects to the [Healthcare REST API](https://github.com/liovadillo/healthcare-api) built with .NET.
 
-## Development server
+## Tech Stack
 
-To start a local development server, run:
+- **Angular 22**
+- **Node.js v24**
+- **TypeScript**
+- **Bulma CSS**
+- **RxJS**
+
+## Features
+
+### Appointments
+- List all appointments with status indicator (🟡 Scheduled, 🔵 Confirmed, 🟢 Completed, 🔴 Cancelled)
+- View appointment detail
+- Create new appointment with doctor and patient selection
+- Edit existing appointment
+- Delete appointment with confirmation modal
+- Status flow management — Confirm, Complete, Cancel with validation
+
+### Doctors
+- List all doctors
+- View doctor detail
+- Create / Edit / Delete doctor
+
+### Patients
+- List all patients
+- View patient detail
+- Create / Edit / Delete patient
+
+## Architecture
+
+### Smart / Dumb Component Pattern
+- **Smart (Container)** — handles data fetching and business logic
+- **Dumb (Presentational)** — receives data via `@Input()` and emits events via `@Output()`
+
+### Project Structure
+
+```
+src/app/
+├── components/
+│   ├── appointments-container/     ← Smart
+│   ├── appointment-list/           ← Dumb
+│   ├── appointment-detail/         ← Smart
+│   ├── appointment-form-container/ ← Smart
+│   ├── appointment-form/           ← Smart (form logic)
+│   ├── doctors-container/          ← Smart
+│   ├── doctor-list/                ← Dumb
+│   ├── doctor-detail/              ← Smart
+│   ├── doctor-form-container/      ← Smart
+│   ├── doctor-form/                ← Smart (form logic)
+│   ├── patient-container/          ← Smart
+│   ├── patient-list/               ← Dumb
+│   ├── patient-detail/             ← Smart
+│   ├── patient-form-container/     ← Smart
+│   ├── patient-form/               ← Smart (form logic)
+│   └── nav-sidebar/                ← Navigation
+├── models/
+│   ├── appointment/
+│   ├── doctor/
+│   └── patient/
+├── services/
+│   ├── appointment/
+│   ├── doctor/
+│   └── patient/
+└── resolvers/
+    └── appointment/
+```
+
+## Key Concepts Used
+
+- **Reactive Forms** — `FormBuilder`, `FormGroup`, `Validators`
+- **AsyncPipe** — handling Observables in templates without manual `subscribe`
+- **Route Resolvers** — preloading data before component renders
+- **forkJoin** — parallel HTTP calls
+- **RouterLink / RouterLinkActive** — navigation
+- **`@Input()` / `@Output()` / `EventEmitter`** — component communication
+- **`ngOnChanges`** — reacting to `@Input()` changes
+- **Query Params** — success/delete notifications
+
+## Routes
+
+```
+/appointments              → Appointments list
+/appointments/create       → Create appointment
+/appointments/:id          → Appointment detail
+/appointments/:id/edit     → Edit appointment
+
+/doctors                   → Doctors list
+/doctors/create            → Create doctor
+/doctors/:id               → Doctor detail
+/doctors/:id/edit          → Edit doctor
+
+/patients                  → Patients list
+/patients/create           → Create patient
+/patients/:id              → Patient detail
+/patients/:id/edit         → Edit patient
+```
+
+## Getting Started
+
+### Prerequisites
+- Node.js v24+
+- Angular CLI 22
+- [Healthcare REST API](https://github.com/liovadillo/healthcare-api) running locally
+
+### Installation
+
+```bash
+git clone https://github.com/liovadillo/healthcare-client-angular.git
+cd healthcare-client-angular
+npm install
+```
+
+### Environment Setup
+
+Update `src/environments/environment.development.ts` with your API URL:
+
+```typescript
+export const environment = {
+  production: false,
+  apiUrl: 'https://localhost:7183/api'
+};
+```
+
+### Run
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+App runs at `http://localhost:4200`
 
-## Code scaffolding
+## Related Project
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Healthcare REST API (.NET)](https://github.com/liovadillo/healthcare-api)
