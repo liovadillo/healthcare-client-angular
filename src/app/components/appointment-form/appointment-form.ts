@@ -75,10 +75,7 @@ ngOnInit(): void {
             queryParams: { saved: true }
           });
         },
-        error: (err) => {
-          console.log('error completo:', err);
-          console.log('err.error:', err.error);
-
+        error: (err) => {          
           this.errorMessage = err.error.message;
           console.log(this.errorMessage );
           this.cdr.detectChanges();

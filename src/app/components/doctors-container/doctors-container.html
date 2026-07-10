@@ -9,10 +9,15 @@
     Doctor deleted successfully.
   </div>
 
-  <ng-container *ngIf="doctors$ | async as doctors; else loading">
+  <ng-container *ngIf="doctors.length > 0; else loading">
     <app-doctors-list [doctors]="doctors"
     (doctorSelected)="onDoctorSelected($event)">
     </app-doctors-list>
+    <app-pagination 
+      [currentPage]="currentPage"
+      [totalPages]="totalPages"
+      (pageChanged)="onPageChanged($event)">
+    </app-pagination>
   </ng-container>
 
   <ng-template #loading>
