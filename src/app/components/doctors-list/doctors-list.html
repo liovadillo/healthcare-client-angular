@@ -12,5 +12,8 @@
       <td>{{ doctor.specialty }}</td>
       <td>{{ doctor.isAvailable ? 'Active' : 'Inactive' }}</td>         
     </tr>
+    <tr *ngFor="let empty of getEmptyRows()" class="empty-row">
+      <td colspan="6">&nbsp;</td>
+    </tr>
   </tbody>
 </table>

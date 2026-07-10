@@ -1,3 +1,11 @@
 tr {
   cursor: pointer;
 }
+
+tr.empty-row {
+  cursor: default;
+}
+
+tr.empty-row:hover {
+  background-color: transparent !important;
+}

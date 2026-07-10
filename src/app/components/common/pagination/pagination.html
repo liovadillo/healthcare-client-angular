@@ -1,0 +1,37 @@
+<nav class="pagination is-right" role="navigation">
+  <a class="pagination-previous" 
+     [class.is-disabled]="currentPage === 1"
+     (click)="changePage(currentPage - 1)">Previous</a>
+  
+  <a class="pagination-next" 
+     [class.is-disabled]="currentPage === totalPages"
+     (click)="changePage(currentPage + 1)">Next</a>
+  
+  <ul class="pagination-list">
+    <li><a class="pagination-link" 
+           [class.is-current]="currentPage === 1"
+           (click)="changePage(1)">1</a></li>
+    
+    <li *ngIf="currentPage > 3">
+      <span class="pagination-ellipsis">&hellip;</span>
+    </li>
+    
+    <ng-container *ngFor="let page of getPages()">
+      <li *ngIf="page > 1 && page < totalPages">
+        <a class="pagination-link"
+           [class.is-current]="page === currentPage"
+           (click)="changePage(page)">{{ page }}</a>
+      </li>
+    </ng-container>
+    
+    <li *ngIf="currentPage < totalPages - 2">
+      <span class="pagination-ellipsis">&hellip;</span>
+    </li>
+    
+    <li *ngIf="totalPages > 1">
+      <a class="pagination-link"
+         [class.is-current]="currentPage === totalPages"
+         (click)="changePage(totalPages)">{{ totalPages }}</a>
+    </li>
+  </ul>
+</nav>

@@ -3,6 +3,8 @@ import { environment } from '../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DoctorDTO, CreateDoctorDTO, UpdateDoctorDTO  } from '../../models/doctor/doctor.model';
+import { PaginationResponseDTO } from '../../models/shared/pagination.model';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({
     providedIn: 'root'
@@ -15,8 +17,18 @@ export class DoctorService {
 
     }
 
+    getByPage(pageNumber: number, pageSize: number): Observable<PaginationResponseDTO<DoctorDTO>>{
+        const params = new HttpParams()
+        .set('pageNumber', pageNumber)
+        .set('pageSize', pageSize);
+
+        return this.http.get<PaginationResponseDTO<DoctorDTO>>(this.apiUrl, {
+            params: params
+        });
+    }
+
     getAll(): Observable<DoctorDTO[]> {
-        return this.http.get<DoctorDTO[]>(this.apiUrl);
+        return this.http.get<DoctorDTO[]>(`${this.apiUrl}/all`);
     }
 
     getAllActive(): Observable<DoctorDTO[]>{
