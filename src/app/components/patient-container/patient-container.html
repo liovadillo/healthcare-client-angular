@@ -2,18 +2,22 @@
   <h2 class="title is-4 has-text-dark">Patients</h2>
 
   <div *ngIf="errorMessage">
-    {{ errorMessage }}
+    {{ errorMessage() }}
   </div>
 
-  <div class="notification is-danger" *ngIf="showDeleted">
-    <button class="delete" (click)="showDeleted = false"></button>
+  <div class="notification is-danger" *ngIf="showDeleted()">
+    <button class="delete" (click)="showDeleted.set(false)"></button>
     Patient deleted successfully.
   </div>
-
-  <ng-container *ngIf="patients$ | async as patients; else loading">
-    <app-patient-list [patients]="patients"
+  <ng-container *ngIf="patients().length > 0; else loading">
+    <app-patient-list [patients]="patients()"
     (selectedPatient)="onPatientSelected($event)">
     </app-patient-list>
+    <app-pagination 
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    (pageChanged)="onPageChanged($event)">
+    </app-pagination>
   </ng-container>
 
   <ng-template #loading>
