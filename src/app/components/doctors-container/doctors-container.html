@@ -2,20 +2,21 @@
   <h2 class="title is-4 has-text-dark">Doctors</h2>
 
   <div *ngIf="errorMessage">
-    {{ errorMessage }}
+    {{ errorMessage() }}
   </div>
-  <div class="notification is-danger" *ngIf="showDeleted">
-    <button class="delete" (click)="showDeleted = false"></button>
+  <div class="notification is-danger" *ngIf="showDeleted()">
+    <button class="delete" (click)="showDeleted.set(false)"></button>
     Doctor deleted successfully.
   </div>
 
-  <ng-container *ngIf="doctors.length > 0; else loading">
-    <app-doctors-list [doctors]="doctors"
-    (doctorSelected)="onDoctorSelected($event)">
+  <ng-container *ngIf="doctors().length > 0; else loading">
+    <app-doctors-list [doctors]="doctors()"
+    (doctorSelected)="onDoctorSelected($event)"
+    [pageSize]="pageSize()">
     </app-doctors-list>
     <app-pagination 
-      [currentPage]="currentPage"
-      [totalPages]="totalPages"
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
       (pageChanged)="onPageChanged($event)">
     </app-pagination>
   </ng-container>
