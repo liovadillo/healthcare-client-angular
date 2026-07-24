@@ -1,6 +1,5 @@
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { DoctorService } from '../../services/doctor/doctor';
-import { Observable } from 'rxjs';
 import { DoctorDTO } from '../../models/doctor/doctor.model';
 import { CommonModule } from '@angular/common';
 import { DoctorsList } from '../doctors-list/doctors-list';
@@ -15,22 +14,21 @@ import { Pagination } from '../common/pagination/pagination';
 })
 export class DoctorsContainer implements OnInit {
 
-  doctors: DoctorDTO[] = [];
-  currentPage: number = 1;
-  pageSize: number = 10;
-  totalPages: number = 0;  
-  errorMessage: string = '';
-  showDeleted: boolean = false;
+  doctors = signal<DoctorDTO[]>([]);
+  currentPage = signal<number>(1);
+  pageSize = signal<number>(10);
+  totalPages = signal<number>(0);  
+  errorMessage = signal<string>('');
+  showDeleted = signal<boolean>(false);
 
   constructor(
     private doctorService: DoctorService,
     private router: Router,
-    private route: ActivatedRoute,   
-    private cdr: ChangeDetectorRef 
+    private route: ActivatedRoute    
   ) { }
 
   ngOnInit(): void {
-    this.showDeleted = this.route.snapshot.queryParamMap.get('deleted') === 'true';
+    this.showDeleted.set(this.route.snapshot.queryParamMap.get('deleted') === 'true');
     this.loadDoctors();    
   }
 
@@ -43,12 +41,11 @@ export class DoctorsContainer implements OnInit {
   }
 
   loadDoctors(): void {
-    this.doctorService.getByPage(this.currentPage, this.pageSize).subscribe({
+    this.doctorService.getByPage(this.currentPage(), this.pageSize()).subscribe({
       next: (response) => {
         console.log(response);
-        this.doctors = response.data;
-        this.totalPages = response.totalPages;
-        this.cdr.detectChanges();
+        this.doctors.set(response.data);
+        this.totalPages.set(response.totalPages);        
       },
       error: (err) => {
         this.errorMessage = err.error.message;
@@ -58,7 +55,7 @@ export class DoctorsContainer implements OnInit {
   }
 
   onPageChanged(page: number): void {
-    this.currentPage = page;
+    this.currentPage.set(page);
     this.loadDoctors();
   }
 
