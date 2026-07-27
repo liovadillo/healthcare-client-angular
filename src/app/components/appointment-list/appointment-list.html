@@ -16,5 +16,8 @@
       <td>{{ appointment.endTime | date:'short' }}</td>
       <td>{{ AppointmentStatus[appointment.status] }}</td>
     </tr>
+        <tr *ngFor="let empty of getEmptyRows()" class="empty-row">
+      <td colspan="6">&nbsp;</td>
+    </tr>
   </tbody>
 </table>
