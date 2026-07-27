@@ -19,7 +19,7 @@ export class PatientContainer implements OnInit {
   showDeleted = signal<boolean>(false);
   totalPages = signal<number>(0);
   currentPage = signal<number>(1);
-  pageSize = signal<number>(1);
+  pageSize = signal<number>(10);
 
   constructor(
     private patientService: PatientService,
