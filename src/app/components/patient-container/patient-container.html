@@ -11,6 +11,7 @@
   </div>
   <ng-container *ngIf="patients().length > 0; else loading">
     <app-patient-list [patients]="patients()"
+    [pageSize]="this.pageSize()"
     (selectedPatient)="onPatientSelected($event)">
     </app-patient-list>
     <app-pagination 
