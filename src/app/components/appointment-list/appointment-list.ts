@@ -12,11 +12,17 @@ import { AppointmentDTO, AppointmentStatus } from '../../models/appointment/appo
 export class AppointmentList {
 
   @Input() appointments: AppointmentDTO[] = [];
+  @Input() pageSize: number = 10;
   @Output() appointmentSelected = new EventEmitter<number>();
   AppointmentStatus = AppointmentStatus;
 
   onSelect(id: number): void {
     this.appointmentSelected.emit(id);
   }
+
+  getEmptyRows(): number[] {
+    const empty = this.pageSize - this.appointments.length;
+    return empty > 0 ? Array(empty).fill(0) : [];
+  } 
 
 }

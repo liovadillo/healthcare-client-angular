@@ -1,18 +1,24 @@
 <div>
   <h2 class="title is-4 has-text-dark">Appointments</h2>
 
-  <div *ngIf="errorMessage">
+  <div *ngIf="errorMessage()">
     {{ errorMessage }}
   </div>
-    <div class="notification is-danger" *ngIf="showDeleted">
-    <button class="delete" (click)="showDeleted = false"></button>
+    <div class="notification is-danger" *ngIf="showDeleted()">
+    <button class="delete" (click)="showDeleted.set(false)"></button>
     Appointment deleted successfully.
   </div>
 
-  <ng-container *ngIf="appointments$ | async as appointments; else loading">
-    <app-appointment-list [appointments]="appointments"
-    (appointmentSelected)="onAppointmentSelected($event)">
+  <ng-container *ngIf="appointments().length > 0; else loading">
+    <app-appointment-list [appointments]="appointments()"
+    (appointmentSelected)="onAppointmentSelected($event)"
+    [pageSize]="pageSize()">
     </app-appointment-list>
+    <app-pagination 
+      [currentPage]="currentPage()"
+      [totalPages]="totalPages()"
+      (pageChanged)="onPageChanged($event)">
+    </app-pagination>
   </ng-container>
 
   <ng-template #loading>
